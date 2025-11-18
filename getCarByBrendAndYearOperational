@@ -1,0 +1,15 @@
+public static Car[] getCarByBrendAndYearOperational(Car[] cars, String brend, int years) {
+    int currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
+    
+    return Arrays.stream(cars)
+                 .filter(car -> car.getBrand().equalsIgnoreCase(brend) && (currentYear - car.getYear()) > years)
+                 .toArray(Car[]::new);
+}
+
+// В методе main тестируем новый метод
+Car[] oldToyotaCars = getCarByBrendAndYearOperational(cars, "Toyota", 5);
+for (Car car : oldToyotaCars) {
+    if (car != null) {
+        System.out.println(car.getModel());
+    }
+}
