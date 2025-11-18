@@ -1,0 +1,23 @@
+public class Main {
+    public static void main(String[] args) {
+        Car[] cars = new Car[]{
+            new Car(1, "BMW", "M5", 2021, "Black", 1500000, "V777OR"),
+            new Car(2, "MERC", "c200", 2018, "Blue", 2000000, "A555MG"),
+            new Car(3, "Toyota", "Camry", 2020, "Black", 2500000, "G154GG")
+        };
+
+        Car[] toyotaCars = getCarByBrend(cars, "Toyota");
+        
+        for (Car car : toyotaCars) {
+            if (car != null) {
+                System.out.println(car.getModel());
+            }
+        }
+    }
+
+    public static Car[] getCarByBrend(Car[] cars, String brend) {
+        return Arrays.stream(cars)
+                             .filter(car -> car.getBrand().equalsIgnoreCase(brend))
+                     .toArray(Car[]::new);
+    }
+}
